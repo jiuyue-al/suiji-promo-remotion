@@ -72,7 +72,7 @@ export const S12Finale: React.FC = () => {
   // ── 文字三连 ──
   const out1 = pr(t, S12.l2 - 0.12, 0.2, ease.in);
   const out2 = pr(t, S12.l3 - 0.12, 0.2, ease.in);
-  const l3Text = '让每个想法，都有归处。';
+  const l3Text = '让每个想法，都有归处';
   const l3Chars = Array.from(l3Text);
 
   // ── 核心 & 架构 ──
@@ -104,12 +104,12 @@ export const S12Finale: React.FC = () => {
       {/* 1. 记录。整理。创造。 */}
       {t < S12.l2 + 0.15 ? (
         <div style={{position: 'absolute', left: 0, right: 0, top: 462, display: 'flex', justifyContent: 'center', opacity: 1 - out1, filter: out1 > 0 ? `blur(${out1 * 12}px)` : undefined, transform: `translateY(${-30 * out1}px)`}}>
-          <KineticLine t={t} at={S12.l1} text="记录。整理。创造。" size={150} stagger={0.05} />
+          <KineticLine t={t} at={S12.l1} text="记录 整理 创造" size={150} stagger={0.05} />
         </div>
       ) : null}
       {t > S12.l2 - 0.05 && t < S12.l3 + 0.15 ? (
         <div style={{position: 'absolute', left: 0, right: 0, top: 462, display: 'flex', justifyContent: 'center', opacity: 1 - out2, filter: out2 > 0 ? `blur(${out2 * 12}px)` : undefined, transform: `translateY(${-30 * out2}px)`}}>
-          <KineticLine t={t} at={S12.l2} text="随时。随地。随心。" size={150} stagger={0.05} keep={[0, 3, 6]} />
+          <KineticLine t={t} at={S12.l2} text="随时 随地 随心" size={150} stagger={0.05} keep={[0, 3, 6]} />
         </div>
       ) : null}
       {/* 3. 让每个想法，都有归处。 → 收拢成一个点 */}

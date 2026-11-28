@@ -30,13 +30,13 @@ const H_TXT = 112;
 const ch = (c: Card) => (c.img !== undefined || c.src !== undefined ? H_IMG : H_TXT);
 
 const TODO: Card[] = [
-  {title: '夜景人像拍摄', tag: '拍摄', tagCol: C.brand, due: '12/5', src: 'materials/p2-night.jpg'},
+  {title: '外景取景拍摄', tag: '拍摄', tagCol: C.brand, due: '12/5', src: 'materials/m1-temple.jpg'},
   {title: '写分镜脚本', tag: '文案', tagCol: C.coral, due: '12/2'},
   {title: '挑选配乐', tag: '声音', tagCol: C.lilac, due: '12/3'},
   {title: '调色预设', tag: '调色', tagCol: C.clay, due: '12/6'},
 ];
 const DOING: Card[] = [
-  {title: '剪辑粗剪', tag: '剪辑', tagCol: C.sage, due: '12/1', src: 'materials/s1-timeline.jpg'},
+  {title: '剪辑粗剪', tag: '剪辑', tagCol: C.sage, due: '12/1', src: 'materials/m2-edit.jpg'},
   {title: '字幕校对', tag: '文案', tagCol: C.coral, due: '12/2'},
 ];
 const DONE: Card[] = [

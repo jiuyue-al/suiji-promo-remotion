@@ -24,9 +24,9 @@ export const S11Local: React.FC = () => {
   const out1 = pr(t, S11.l1out, 0.22, ease.in);
   const out2 = pr(t, S11.l2out, 0.2, ease.in);
   const words = [
-    ['lock', '纯本地。'],
-    ['shield', '零广告。'],
-    ['ban', '零订阅。'],
+    ['lock', '纯本地'],
+    ['shield', '零广告'],
+    ['ban', '零订阅'],
   ] as const;
 
   return (
@@ -39,7 +39,7 @@ export const S11Local: React.FC = () => {
       ) : null}
       {t > S11.l2 - 0.05 && t < S11.l2out + 0.25 ? (
         <div style={{position: 'absolute', left: 0, right: 0, top: 466, display: 'flex', justifyContent: 'center', opacity: 1 - out2, transform: `translateY(${-40 * out2}px)`, filter: out2 > 0 ? `blur(${out2 * 10}px)` : undefined}}>
-          <KineticLine t={t} at={S11.l2} text="数据只存在你的电脑里。" size={124} stagger={0.045} dark keep={[5, 6, 7, 8, 9]} />
+          <KineticLine t={t} at={S11.l2} text="数据只存在你的电脑里" size={124} stagger={0.045} dark keep={[5, 6, 7, 8, 9]} />
         </div>
       ) : null}
       {t > S11.slams[0] - 0.05 ? (

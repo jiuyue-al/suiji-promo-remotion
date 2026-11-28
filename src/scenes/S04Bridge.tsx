@@ -27,7 +27,7 @@ export const S04Bridge: React.FC = () => {
         <KineticLine t={t} at={S04.l1} text="记得快，" size={176} stagger={0.07} />
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 548, display: 'flex', justifyContent: 'center'}}>
-        <KineticLine t={t} at={S04.l2} text="更要理得清。" size={176} stagger={0.065} keep={[2, 3, 4]} />
+        <KineticLine t={t} at={S04.l2} text="更要理得清" size={176} stagger={0.065} keep={[2, 3, 4]} />
       </div>
     </AbsoluteFill>
   );

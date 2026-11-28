@@ -22,9 +22,9 @@ export const S09 = {
 // 画板元素在三种版式下的位置：[x, y, rot]
 type El = {kind: 'polaroid' | 'note' | 'text' | 'star' | 'heart' | 'stamp'; img?: number; src?: string; cap?: string; w: number; h: number; L: [number, number, number][]};
 const ELS: El[] = [
-  {kind: 'polaroid', src: 'materials/p2-night.jpg', cap: '江边夜坐 · 22:30', w: 300, h: 350, L: [[905, 390, -6], [900, 340, 0], [860, 310, -10]]},
-  {kind: 'polaroid', src: 'materials/p1-flower.jpg', cap: '暮色干花 · 深秋', w: 280, h: 330, L: [[1270, 335, 5], [1232, 340, 0], [1150, 530, 8]]},
-  {kind: 'polaroid', src: 'materials/p3-night2.jpg', cap: '夜拍 · 花田边', w: 270, h: 320, L: [[1605, 470, -3], [1562, 340, 0], [1450, 330, -4]]},
+  {kind: 'polaroid', src: 'materials/m5-rain.jpg', cap: '雨窗 · 光影', w: 300, h: 350, L: [[905, 390, -6], [900, 340, 0], [860, 310, -10]]},
+  {kind: 'polaroid', src: 'materials/m3-sakura.jpg', cap: '樱花 · 春日', w: 280, h: 330, L: [[1270, 335, 5], [1232, 340, 0], [1150, 530, 8]]},
+  {kind: 'polaroid', src: 'materials/m4-dusk.jpg', cap: '黄昏 · 山野', w: 270, h: 320, L: [[1605, 470, -3], [1562, 340, 0], [1450, 330, -4]]},
   {kind: 'note', w: 270, h: 200, L: [[985, 770, 3], [905, 735, 0], [1650, 690, -6]]},
   {kind: 'text', w: 380, h: 120, L: [[1390, 770, 0], [1360, 720, 0], [1035, 840, -2]]},
   {kind: 'star', w: 80, h: 80, L: [[1180, 168, 10], [1705, 770, 0], [1575, 160, 14]]},
@@ -56,17 +56,17 @@ const ElView: React.FC<{e: El; t: number}> = ({e, t}) => {
   if (e.kind === 'note')
     return (
       <div style={{width: e.w, height: e.h, background: '#DDF2E3', borderRadius: 14, padding: 22, boxShadow: '0 14px 30px -14px rgba(17,19,24,0.3)', fontSize: 27, fontWeight: 750, color: '#24503A', lineHeight: 1.45}}>
-        夜间拍摄手账
+        拍摄手账
         <br />
-        夜景 · 22:30
+        参考图 · 03
       </div>
     );
   if (e.kind === 'text')
     return (
       <div style={{width: e.w, fontSize: 28, fontWeight: 600, color: '#4A3F33', lineHeight: 1.6}}>
-        夜里的风很凉，
+        光和雨都收进参考里，
         <br />
-        闪光灯把干花照得很白。
+        等一场合适的天色。
       </div>
     );
   if (e.kind === 'star') return <Sparkle size={e.w} color="#F2B544" />;
@@ -135,7 +135,7 @@ const ThemedWindow: React.FC<{pal: AppPal; paper: string; sel: number; surf: num
         pal={pal}
         active={0}
         tabs={[
-          {label: '夜景手账 · 22:30', icon: 'doc'},
+          {label: '拍摄参考 · 手账', icon: 'doc'},
           {label: '我的文档', icon: 'folder'},
           {label: '便利贴速记', icon: 'sticky'},
         ]}
