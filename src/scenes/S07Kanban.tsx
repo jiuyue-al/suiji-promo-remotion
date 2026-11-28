@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useVideoConfig} from 'remotion';
 import {C, FONT} from '../theme';
 import {clickFx, ease, keys, lerp, pr, sp} from '../lib/anim';
 import {useT} from '../lib/time';
@@ -24,19 +24,19 @@ const COL_W = 344;
 const GAP = 22;
 const colX = (i: number) => 32 + i * (COL_W + GAP);
 
-type Card = {title: string; tag: string; tagCol: string; due: string; img?: number; done?: boolean};
+type Card = {title: string; tag: string; tagCol: string; due: string; img?: number; src?: string; done?: boolean};
 const H_IMG = 196;
 const H_TXT = 112;
-const ch = (c: Card) => (c.img !== undefined ? H_IMG : H_TXT);
+const ch = (c: Card) => (c.img !== undefined || c.src !== undefined ? H_IMG : H_TXT);
 
 const TODO: Card[] = [
-  {title: '雨后街景拍摄', tag: '拍摄', tagCol: C.brand, due: '12/5', img: 6},
+  {title: '夜景人像拍摄', tag: '拍摄', tagCol: C.brand, due: '12/5', src: 'materials/p2-night.jpg'},
   {title: '写分镜脚本', tag: '文案', tagCol: C.coral, due: '12/2'},
   {title: '挑选配乐', tag: '声音', tagCol: C.lilac, due: '12/3'},
   {title: '调色预设', tag: '调色', tagCol: C.clay, due: '12/6'},
 ];
 const DOING: Card[] = [
-  {title: '剪辑粗剪', tag: '剪辑', tagCol: C.sage, due: '12/1', img: 2},
+  {title: '剪辑粗剪', tag: '剪辑', tagCol: C.sage, due: '12/1', src: 'materials/s1-timeline.jpg'},
   {title: '字幕校对', tag: '文案', tagCol: C.coral, due: '12/2'},
 ];
 const DONE: Card[] = [
@@ -58,7 +58,11 @@ const KCard: React.FC<{c: Card; lift?: number}> = ({c, lift = 0}) => (
       fontFamily: FONT,
     }}
   >
-    {c.img !== undefined ? (
+    {c.src ? (
+      <div style={{height: 92, overflow: 'hidden'}}>
+        <Img src={staticFile(c.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+      </div>
+    ) : c.img !== undefined ? (
       <div style={{height: 92}}>
         <Scenery v={c.img} />
       </div>

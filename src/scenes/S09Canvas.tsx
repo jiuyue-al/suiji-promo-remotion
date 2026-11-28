@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolateColors, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, interpolateColors, staticFile, useVideoConfig} from 'remotion';
 import {C, FONT} from '../theme';
 import {clickFx, colorKeys, ease, keys, lerp, pr, sp} from '../lib/anim';
 import {useT} from '../lib/time';
@@ -20,11 +20,11 @@ export const S09 = {
 };
 
 // 画板元素在三种版式下的位置：[x, y, rot]
-type El = {kind: 'polaroid' | 'note' | 'text' | 'star' | 'heart' | 'stamp'; img?: number; w: number; h: number; L: [number, number, number][]};
+type El = {kind: 'polaroid' | 'note' | 'text' | 'star' | 'heart' | 'stamp'; img?: number; src?: string; cap?: string; w: number; h: number; L: [number, number, number][]};
 const ELS: El[] = [
-  {kind: 'polaroid', img: 4, w: 300, h: 350, L: [[905, 390, -6], [900, 340, 0], [860, 310, -10]]},
-  {kind: 'polaroid', img: 7, w: 280, h: 330, L: [[1270, 335, 5], [1232, 340, 0], [1150, 530, 8]]},
-  {kind: 'polaroid', img: 1, w: 270, h: 320, L: [[1605, 470, -3], [1562, 340, 0], [1450, 330, -4]]},
+  {kind: 'polaroid', src: 'materials/p2-night.jpg', cap: '江边夜坐 · 22:30', w: 300, h: 350, L: [[905, 390, -6], [900, 340, 0], [860, 310, -10]]},
+  {kind: 'polaroid', src: 'materials/p1-flower.jpg', cap: '暮色干花 · 深秋', w: 280, h: 330, L: [[1270, 335, 5], [1232, 340, 0], [1150, 530, 8]]},
+  {kind: 'polaroid', src: 'materials/p3-night2.jpg', cap: '夜拍 · 花田边', w: 270, h: 320, L: [[1605, 470, -3], [1562, 340, 0], [1450, 330, -4]]},
   {kind: 'note', w: 270, h: 200, L: [[985, 770, 3], [905, 735, 0], [1650, 690, -6]]},
   {kind: 'text', w: 380, h: 120, L: [[1390, 770, 0], [1360, 720, 0], [1035, 840, -2]]},
   {kind: 'star', w: 80, h: 80, L: [[1180, 168, 10], [1705, 770, 0], [1575, 160, 14]]},
@@ -44,25 +44,29 @@ const ElView: React.FC<{e: El; t: number}> = ({e, t}) => {
       <div style={{width: e.w, height: e.h, background: '#FFFEFB', borderRadius: 6, padding: '14px 14px 0', boxShadow: '0 18px 40px -16px rgba(74,60,44,0.35)', position: 'relative'}}>
         <div style={{position: 'absolute', top: -14, left: e.w / 2 - 55, width: 110, height: 30, background: 'rgba(222,200,150,0.72)', transform: 'rotate(-4deg)'}} />
         <div style={{height: e.h - 70, overflow: 'hidden', borderRadius: 3}}>
-          <Scenery v={e.img ?? 0} t={t} />
+          {e.src ? (
+            <Img src={staticFile(e.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          ) : (
+            <Scenery v={e.img ?? 0} t={t} />
+          )}
         </div>
-        <div style={{textAlign: 'center', paddingTop: 14, fontSize: 21, fontWeight: 650, color: '#5A4A3A'}}>{['海边 · DAY 2', '麦田的风', '雪山清晨'][[4, 7, 1].indexOf(e.img ?? 4)]}</div>
+        <div style={{textAlign: 'center', paddingTop: 14, fontSize: 21, fontWeight: 650, color: '#5A4A3A'}}>{e.cap ?? '现场记录'}</div>
       </div>
     );
   if (e.kind === 'note')
     return (
       <div style={{width: e.w, height: e.h, background: '#DDF2E3', borderRadius: 14, padding: 22, boxShadow: '0 14px 30px -14px rgba(17,19,24,0.3)', fontSize: 27, fontWeight: 750, color: '#24503A', lineHeight: 1.45}}>
-        旅行手账
+        夜间拍摄手账
         <br />
-        DAY 2 · 青岛
+        夜景 · 22:30
       </div>
     );
   if (e.kind === 'text')
     return (
       <div style={{width: e.w, fontSize: 28, fontWeight: 600, color: '#4A3F33', lineHeight: 1.6}}>
-        海边的风很温柔，
+        夜里的风很凉，
         <br />
-        日落比想象中更好看。
+        闪光灯把干花照得很白。
       </div>
     );
   if (e.kind === 'star') return <Sparkle size={e.w} color="#F2B544" />;
@@ -131,7 +135,7 @@ const ThemedWindow: React.FC<{pal: AppPal; paper: string; sel: number; surf: num
         pal={pal}
         active={0}
         tabs={[
-          {label: '旅行手账 · 青岛', icon: 'doc'},
+          {label: '夜景手账 · 22:30', icon: 'doc'},
           {label: '我的文档', icon: 'folder'},
           {label: '便利贴速记', icon: 'sticky'},
         ]}
