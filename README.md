@@ -2,6 +2,14 @@
 
 1920×1080 · 60fps · 60 秒 · 120 BPM 原创配乐
 
+## 成片
+
+![预览](docs/media/preview.gif)
+
+> 上图是 20 秒动图预览（自动播放）。
+> **完整成片**（1920×1080 / 60fps / 60s / H.264+AAC / 约 35 MB）：
+> **[下载 v1.0.0](https://github.com/jiuyue-al/suiji-promo-remotion/releases/tag/v1.0.0)**
+
 ## 快速开始
 
 ```bash
